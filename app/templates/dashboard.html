@@ -1,0 +1,25 @@
+
+<link rel="stylesheet" href="/static/css/style.css">
+<div class="chat">
+
+<div class="user">
+<form method="post" enctype="multipart/form-data">
+<input type="file" name="resume"><br><br>
+<textarea name="jd" placeholder="Paste Job Description"></textarea><br><br>
+<button>Analyze</button>
+</form>
+</div>
+
+{% if r %}
+<div class="bot">
+<h3>AI Feedback</h3>
+<p>{{r.response}}</p>
+
+<h3>JD Match Score: {{r.jd_score}}%</h3>
+
+<h3>Skills Detected</h3>
+<ul>{% for s in r.skills %}<li>{{s}}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+</div>
